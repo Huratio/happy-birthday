@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rahi Birthday Surprise</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  background-color: #000;
+}
+
+/* Background setup for pages */
+#page1 {
+  /* Page 1: 2 Bondhur photo (internet theke sample photo use kora hoyeche) */
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=1000');
+  background-size: cover;
+  background-position: center;
+}
+
+#page2 {
+  /* Page 2: Arekti chobi background-e */
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1475483768296-6163e08872a1?auto=format&fit=crop&q=80&w=1000');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  z-index: 1;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+  from {opacity: 0.2;}
+  to {opacity: 1;}
+}
+
+/* Page Style */
+.page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Button */
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4da6;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4da6;
+  z-index: 10;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Hidden */
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Message */
+#messageBox {
+  width: 85%;
+  max-width: 600px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  z-index: 5;
+}
+
+/* Lanterns */
+.lantern {
+  position: absolute;
+  bottom: -50px;
+  width: 18px;
+  height: 28px;
+  background: #ffcc00;
+  border-radius: 5px;
+  box-shadow: 0 0 20px #ff9900;
+  animation: fly 12s linear infinite;
+  z-index: 2;
+}
+@keyframes fly {
+  to {transform: translateY(-110vh) rotate(20deg); opacity: 0;}
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 3;
+}
+@keyframes boom {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="page1" class="page">
+  <h1 style="font-size: 40px; text-shadow: 2px 2px 10px #000;">🎂 Birthday Surprise for Cute Rahi 🎂</h1>
+  <button onclick="start()">Click Here 💖</button>
+</div>
+
+<div id="page2" class="page hidden">
+  <div id="messageBox"></div>
+</div>
+
+<script>
+/* ⭐ Stars */
+for(let i=0; i<100; i++){
+  let s = document.createElement("div");
+  s.className = "star";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = (Math.random() * 2 + 1) + "s";
+  document.body.appendChild(s);
+}
+
+const text = `Rahi, tumi amar life er ekta onek special part💖\nBondhu hisebe tumi jevabe amar pashe thako, seta amar jonno onek boro power.\nAmi jokhon eka hoye jai, tokhon shobar age tumi amar pashe dariye jao… amar shob kosto, chinta tomar kothai halka hoye jay 😊.\nTumi amar shei manus, je amake bujhte pare kono kotha na bolleo.\nJibone onek manush ashe jay, kintu tomar moto bondhu khub kom paoa jay.\nTumi amar shobcheye boro support system, amar shobcheye boro strength 🤗.\nAmi chai amader ei shundor bondhutto shob shomoy emni thakuk, aro strong hok.\nThanks for being in my life, Rahi 💫\nLove you my Giggle Rahi💖`;
+
+let i = 0;
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("messageBox").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+function start(){
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+
+  typeWriter();
+  lanterns();
+  fireworks();
+}
+
+function lanterns(){
+  setInterval(() => {
+    let l = document.createElement("div");
+    l.className = "lantern";
+    l.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(l);
+    setTimeout(() => l.remove(), 12000);
+  }, 1000);
+}
+
+function fireworks(){
+  setInterval(() => {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * (window.innerHeight / 2);
+    let colors = ['#ff0055', '#00fbff', '#fffa00', '#ff00ff', '#00ff00'];
+    let color = colors[Math.floor(Math.random() * colors.length)];
+
+    for(let i=0; i<25; i++){
+      let f = document.createElement("div");
+      f.className = "firework";
+      f.style.background = color;
+      f.style.boxShadow = `0 0 10px ${color}`;
+      f.style.left = x + "px";
+      f.style.top = y + "px";
+
+      let angle = Math.random() * 2 * Math.PI;
+      let dist = Math.random() * 100;
+
+      f.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+      f.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+      f.style.animation = "boom 1.2s ease-out forwards";
+
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 1200);
+    }
+  }, 700);
+}
+</script>
+
+</body>
+</html>
